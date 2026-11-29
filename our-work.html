@@ -164,14 +164,15 @@ input,select,textarea{font:inherit;font-size:16px;padding:12px;border:1px solid 
 .ow-empty h2{margin:0 0 8px}
 .ow-skel{border-radius:14px;aspect-ratio:1/1;background:linear-gradient(90deg,#e9eef4 0%,#f6f8fb 50%,#e9eef4 100%);background-size:200% 100%;animation:owsk 1.2s linear infinite}
 @keyframes owsk{to{background-position:-200% 0}}
-.ow-lb{position:fixed;inset:0;z-index:10000;background:#070f1d;display:none;flex-direction:column;color:#fff}
+.ow-lb{position:fixed;inset:0;z-index:10000;background:#070f1d;display:none;flex-direction:column;color:#fff;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .ow-lb.open{display:flex}
 .ow-lb-top{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top,0px));gap:10px}
 .ow-lb-top .ow-n{font-weight:700;font-size:.9rem;opacity:.85}
 .ow-ib{background:rgba(255,255,255,.12);border:0;color:#fff;width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;font-size:1.3rem}
 .ow-ib:hover{background:rgba(255,255,255,.22)}
 .ow-ib svg{width:22px;height:22px}
-.ow-lb-stage{flex:1;position:relative;overflow:hidden;touch-action:pan-y}
+.ow-lb-stage{flex:0 0 auto;height:calc(100vh - 150px);height:calc(100dvh - 150px);min-height:260px;position:relative;overflow:hidden;touch-action:pan-y}
+.ow-lb-top{position:sticky;top:0;z-index:4;background:#070f1d}
 .ow-lb-track{display:flex;height:100%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .ow-lb-slide{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;padding:0 8px;position:relative}
 .ow-lb-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:6px}
@@ -343,7 +344,7 @@ function openJob(j,i){cur=j;idx=i||0;lastFocus=document.activeElement;lb.classLi
  document.getElementById('owLbT').textContent=j.title;document.getElementById('owLbD').textContent=j.description||'';
  document.getElementById('owLbMeta').textContent=[j.category,j.area,when(j.job_date)].filter(Boolean).join(' · ');
  var cb=document.getElementById('owLbCmp');cb.hidden=!(j.before.length&&j.after.length);cb.textContent='Compare before & after';
- lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
+ lb.classList.add('open');lb.scrollTop=0;lb.setAttribute('aria-hidden','false');document.documentElement.style.overflow='hidden';
  try{history.replaceState(null,'','#job-'+j.id)}catch(e){}go(idx,true);document.getElementById('owLbX').focus()}
 function load(k){var s=track.children[k];if(!s)return;var im=s.querySelector('img');if(im&&im.getAttribute('data-src')){im.src=im.getAttribute('data-src');im.removeAttribute('data-src')}}
 function go(k,instant){if(!cur)return;var n=cur.photos.length;idx=(k+n)%n;if(instant)track.style.transition='none';track.style.transform='translateX('+(-100*idx)+'%)';if(instant){track.offsetHeight;track.style.transition=''}
