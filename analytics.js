@@ -176,3 +176,31 @@
     document.head.appendChild(s);
   } catch (e) {}
 })();
+
+/* Christmas & New Year rates banner - shows until the end of 4 January 2027, then removes itself */
+(function () {
+  'use strict';
+  try {
+    if (Date.now() >= Date.UTC(2027, 0, 5, 0, 0, 0)) return;
+    function add() {
+      if (document.getElementById('xmb')) return;
+      var css = '.xmb{position:relative;overflow:hidden;background:linear-gradient(135deg,#b81d24 0%,#d7262e 50%,#b81d24 100%);color:#fff;text-align:center;padding:14px 16px 13px;border-bottom:4px solid #112B4F;font-family:inherit}' +
+        '.xmb:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#fff 1px,transparent 1.4px);background-size:38px 38px,23px 23px;background-position:0 0,11px 15px;opacity:.35;animation:xmbsnow 9s linear infinite;pointer-events:none}' +
+        '@keyframes xmbsnow{to{background-position:0 380px,11px 245px}}' +
+        '@media (prefers-reduced-motion:reduce){.xmb:before{animation:none}}' +
+        '.xmb .in{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 14px}' +
+        '.xmb .t{font-weight:800;font-size:1.05rem;letter-spacing:.2px}' +
+        '.xmb .d{font-weight:600;font-size:.92rem}' +
+        '.xmb .r{background:#fff;color:#112B4F;font-weight:800;border-radius:999px;padding:6px 14px;font-size:.95rem;white-space:nowrap}' +
+        '.xmb .ic{font-size:1.2rem}@media (max-width:600px){.xmb .ic{display:none}}';
+      var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
+      var b = document.createElement('div');
+      b.id = 'xmb'; b.className = 'xmb'; b.setAttribute('role', 'note');
+      b.innerHTML = '<div class="in"><span class="ic" aria-hidden="true">\u2744\uFE0F</span><span class="t">\uD83C\uDF84 Christmas &amp; New Year Rates</span><span class="d">20 December \u2013 4 January</span><span class="r">\u00A3130 per hour</span><span class="ic" aria-hidden="true">\uD83C\uDF81</span></div>';
+      var h = document.querySelector('header.hdr') || document.querySelector('header');
+      if (h && h.parentNode) h.parentNode.insertBefore(b, h.nextSibling);
+      else document.body.insertBefore(b, document.body.firstChild);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+  } catch (e) {}
+})();
